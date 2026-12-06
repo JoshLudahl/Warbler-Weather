@@ -489,7 +489,7 @@ class MainWeatherViewModel
                     ),
                 moonPhase = moonPhaseValue,
                 moonPhaseName = Conversion.getMoonPhaseName(moonPhaseValue),
-                moonIllumination = "${(moonPhaseValue * 100).toInt()}%",
+                moonIllumination = Conversion.getMoonIllumination(moonPhaseValue),
                 windDeg = current.windDeg ?: 0,
                 aqiComponents = aqiComponents,
             )

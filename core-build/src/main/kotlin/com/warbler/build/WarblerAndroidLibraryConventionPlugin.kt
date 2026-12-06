@@ -17,6 +17,7 @@ class WarblerAndroidLibraryConventionPlugin : Plugin<Project> {
         extensions.configure<LibraryExtension> {
             val targetSdk = 37
             compileSdk = targetSdk
+            compileSdkMinor = 2
 
             defaultConfig {
                 minSdk = 32

@@ -13,6 +13,7 @@ import java.time.format.TextStyle
 import java.util.Date
 import java.util.Locale
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 object Conversion {
     private val Double.toCelsiusFromKelvin: Double
@@ -90,6 +91,7 @@ object Conversion {
         offset: Long,
         clockUnit: Int = 0,
     ): String {
+        if (timeStamp <= 0L) return "--"
         val timeStampWithOffset = timeStamp + offset
         val hour =
             Instant
@@ -218,4 +220,12 @@ object Conversion {
             phase > 0.75 && phase < 1.0 -> "Waning Crescent"
             else -> "Unknown"
         }
+
+    fun getMoonIlluminationPercentage(phase: Double): Int {
+        if (phase < 0.0 || phase > 1.0) return 0
+        val fraction = (1.0 - kotlin.math.cos(2.0 * Math.PI * phase)) / 2.0
+        return (fraction * 100).roundToInt()
+    }
+
+    fun getMoonIllumination(phase: Double): String = "${getMoonIlluminationPercentage(phase)}%"
 }
