@@ -25,7 +25,7 @@ configure<ApplicationExtension> {
         minSdk = 32
         targetSdk = target
         versionCode = 103
-        versionName = "2026.11.12"
+        versionName = "2026.12.06"
         testInstrumentationRunner = "com.warbler.config.HiltAndroidJUnitRunner"
         testInstrumentationRunnerArguments.putAll(mutableMapOf("clearPackageData" to "true"))
         vectorDrawables.useSupportLibrary = true
