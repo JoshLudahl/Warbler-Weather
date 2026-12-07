@@ -24,3 +24,13 @@ tasks.register("clean", Delete::class) {
     description = "Clean project."
     delete(rootProject.layout.buildDirectory.get())
 }
+
+subprojects {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.kotlinx:kotlinx-metadata-jvm:${libs.versions.kotlin.get()}")
+            force("org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}")
+        }
+    }
+}
+
