@@ -24,7 +24,7 @@ configure<ApplicationExtension> {
         applicationId = "com.softklass.warbler"
         minSdk = 32
         targetSdk = target
-        versionCode = 103
+        versionCode = 104
         versionName = "2026.12.06"
         testInstrumentationRunner = "com.warbler.config.HiltAndroidJUnitRunner"
         testInstrumentationRunnerArguments.putAll(mutableMapOf("clearPackageData" to "true"))
